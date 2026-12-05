@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171326">
+<title>ПРАВИЛА ФЛУДА — Правила</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#100e1a;--panel:rgba(31,26,47,.78);--panel2:#211b32;--ink:#f4efff;--muted:#b8abc9;--accent:#c69aff;--accent2:#7b68d9;--line:rgba(208,177,255,.22);--glow:rgba(166,119,255,.22);--orb1:#6b3db4;--orb2:#312a76;--gold:#e9c1ff;--shadow:0 24px 70px rgba(0,0,0,.3)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;transition:background .45s,color .45s}
+body.light{--bg:#f8f2e9;--panel:rgba(255,251,244,.8);--panel2:#fff8ed;--ink:#493a3a;--muted:#88746d;--accent:#b8874b;--accent2:#d6a96d;--line:rgba(172,126,70,.25);--glow:rgba(216,171,111,.25);--orb1:#e6bd8a;--orb2:#d7a7a1;--gold:#9c653d;--shadow:0 24px 70px rgba(119,83,48,.13)}
+.ambient{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(ellipse at 15% 10%,var(--glow),transparent 42%),radial-gradient(ellipse at 90% 80%,rgba(110,90,190,.13),transparent 40%),var(--bg)}
+.orb{position:absolute;width:38vw;height:38vw;min-width:260px;min-height:260px;border-radius:50%;filter:blur(75px);opacity:.32;animation:float 17s ease-in-out infinite alternate;background:var(--orb1);top:-10%;left:-8%}
+.orb.two{width:30vw;height:30vw;top:55%;left:65%;background:var(--orb2);animation-duration:22s;animation-direction:alternate-reverse}
+.grain{position:absolute;inset:0;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+@keyframes float{to{transform:translate(12vw,10vh) scale(1.22)}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes shimmer{0%,100%{opacity:.35}50%{opacity:.9}}
+.wrap{width:min(1100px,calc(100% - 34px));margin:auto;padding:28px 0 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:68px}
+.brand{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.25em;font-weight:800}
+.brandmark{width:38px;height:38px;border:1px solid var(--line);border-radius:13px;display:grid;place-items:center;color:var(--accent);font-family:Georgia;font-size:22px;transform:rotate(45deg);background:var(--panel);box-shadow:0 0 28px var(--glow)}
+.brandmark span{transform:rotate(-45deg)}
+.theme-toggle{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:9px 13px;display:flex;align-items:center;gap:9px;cursor:pointer;font:600 12px Manrope;backdrop-filter:blur(14px);transition:.25s}
+.theme-toggle:hover{border-color:var(--accent);transform:translateY(-2px)}
+.switch{width:34px;height:19px;border-radius:20px;background:var(--accent2);position:relative}
+.switch:after{content:"";position:absolute;width:13px;height:13px;top:3px;left:3px;border-radius:50%;background:white;transition:.3s}
+body.light .switch:after{left:18px}
+.hero{text-align:center;max-width:760px;margin:0 auto 42px;animation:rise .8s both}
+.eyebrow{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);font-weight:800}
+h1{font:600 clamp(48px,9vw,94px)/.95 'Cormorant Garamond',serif;letter-spacing:.035em;margin:17px 0 12px}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.8;margin:0 auto;max-width:530px}
+.hero-line{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:27px auto;position:relative}
+.hero-line:after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 10px;color:var(--accent)}
+.notice{margin:0 auto 34px;max-width:800px;padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);backdrop-filter:blur(18px);display:flex;gap:15px;align-items:flex-start;box-shadow:var(--shadow)}
+.notice-icon{font-size:21px;color:var(--accent)}.notice strong{display:block;font-size:12px;letter-spacing:.1em;margin-bottom:5px}.notice p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.search-area{max-width:800px;margin:0 auto 18px}
+.searchbox{display:flex;align-items:center;gap:12px;padding:0 17px;height:58px;border:1px solid var(--line);border-radius:15px;background:var(--panel);backdrop-filter:blur(16px);box-shadow:var(--shadow);transition:.25s}
+.searchbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--glow)}
+.searchbox svg{width:19px;stroke:var(--accent);flex:none}
+.searchbox input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:500 13px Manrope}
+.searchbox input::placeholder{color:var(--muted)}
+.search-hint{display:flex;justify-content:space-between;padding:9px 4px;color:var(--muted);font-size:10px}
+.count{color:var(--accent)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:900px;margin:22px auto}
+.rule{position:relative;min-height:148px;padding:21px 22px 19px;border:1px solid var(--line);border-radius:17px;background:var(--panel);backdrop-filter:blur(15px);overflow:hidden;box-shadow:0 10px 35px rgba(0,0,0,.05);transition:transform .28s,border-color .28s,background .28s;animation:rise .55s both}
+.rule:hover{transform:translateY(-4px);border-color:var(--accent);background:var(--panel2)}
+.rule:after{content:"";position:absolute;width:120px;height:120px;right:-60px;bottom:-70px;border:1px solid var(--line);border-radius:50%;box-shadow:0 0 0 13px rgba(180,140,220,.025),0 0 0 27px rgba(180,140,220,.02)}
+.rule-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.num{font:600 24px 'Cormorant Garamond',serif;color:var(--accent);min-width:29px}
+.rule-kicker{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.rule p{margin:0;font-size:13px;line-height:1.75;max-width:92%}
+.empty{display:none;text-align:center;padding:35px;color:var(--muted);font-size:13px}
+.footer-note{max-width:900px;margin:30px auto 0;padding:23px 25px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px;line-height:2}
+.footer-note strong{color:var(--accent);font-weight:700}
+.footer-brand{text-align:center;margin-top:35px;color:var(--muted);font-size:9px;letter-spacing:.35em}
+body.light .ambient{background:radial-gradient(ellipse at 15% 10%,rgba(224,179,124,.27),transparent 42%),radial-gradient(ellipse at 90% 80%,rgba(196,133,143,.18),transparent 40%),var(--bg)}
+body.light .orb{opacity:.28}
+@media(max-width:650px){.wrap{width:min(100% - 24px,560px);padding-top:17px}.topbar{margin-bottom:52px}.brand{font-size:10px}.theme-toggle{font-size:10px;padding:8px 10px}.rules{grid-template-columns:1fr;gap:10px}.rule{min-height:0;padding:18px}.notice{padding:16px}.search-hint{font-size:9px}.hero{margin-bottom:30px}}
+</style>
+</head>
+<body>
+<div class="ambient"><div class="orb"></div><div class="orb two"></div><div class="grain"></div></div>
+<main class="wrap"> <nav class="topbar"> <div class="brand"><div class="brandmark"><span>✧</span></div><span>ПРАВИЛА ФЛУДА</span></div> <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"><span id="themeName">ЦИФЕР · NIGHT</span><span class="switch"></span></button> </nav> <header class="hero"> <div class="eyebrow">COMMUNITY · CODE OF CONDUCT</div> <h1>Правила флуда</h1> <p class="subtitle">Краткий список правил флуда. (Обязательно к прочтению!)</p> <div class="hero-line"></div> </header> <section class="notice"> <div class="notice-icon">✦</div> <div><strong>ПЕРЕД ТЕМ КАК НАЧАТЬ</strong><p>Не важно, администратор вы или участник, за свои действия нужно нести ответственность.<br>Если вы заметите, что человек нарушает правила, прошу сообщиить администраторам.<br>Ознакомитесь с правилами, даже если они стандартные.</p></div> </section> <section class="notice" style="max-width:800px;margin-top:-20px"> <div class="notice-icon">!</div> <div><strong>ВАЖНО</strong><p>!! неактив больше 3-4 дней бан!!</p></div> </section> <section class="search-area"> <label class="searchbox"> <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg> <input id="search" type="search" placeholder="Найти правило по слову или фразе…" autocomplete="off"> </label> <div class="search-hint"><span>ПОИСК ПО ВСЕМ 12 ПУНКТАМ</span><span class="count" id="count">12 / 12</span></div> </section> <section class="rules" id="rules"> <article class="rule"><div class="rule-head"><span class="num">01</span><span class="rule-kicker">Безопасность</span></div><p>Запрещён шок-контент, материалы 18+ и неприемлемые изображения.</p></article> <article class="rule"><div class="rule-head"><span class="num">02</span><span class="rule-kicker">Уважение</span></div><p>Запрещены оскорбления, травля, буллинг, провокации и намеренное создание конфликтов.</p></article> <article class="rule"><div class="rule-head"><span class="num">03</span><span class="rule-kicker">Личные границы</span></div><p>Уважайте чужие вкусы, интересы, внешность и личные границы.</p></article> <article class="rule"><div class="rule-head"><span class="num">04</span><span class="rule-kicker">Общение</span></div><p>Запрещён спам: одинаковые сообщения, бессмысленный набор символов и чрезмерное количество стикеров.</p></article> <article class="rule"><div class="rule-head"><span class="num">05</span><span class="rule-kicker">Нейтралитет</span></div><p>Запрещено обсуждение политики, религии и национальных конфликтов.</p></article> <article class="rule"><div class="rule-head"><span class="num">06</span><span class="rule-kicker">Реклама</span></div><p>Реклама других чатов, каналов и проектов разрешена только с согласия администрации.</p></article> <article class="rule"><div class="rule-head"><span class="num">07</span><span class="rule-kicker">Приватность</span></div><p>Запрещено распространение чужих личных данных и переписок без разрешения.</p></article> <article class="rule"><div class="rule-head"><span class="num">08</span><span class="rule-kicker">Уведомления</span></div><p>Созыв и массовые упоминания участников разрешены только администрации.</p></article> <article class="rule"><div class="rule-head"><span class="num">09</span><span class="rule-kicker">Активность</span></div><p>Соблюдайте норму активности и сроки неактива. При отсутствии возможности посещать флуд предупреждайте администрацию.</p></article> <article class="rule"><div class="rule-head"><span class="num">10</span><span class="rule-kicker">Взаимодействие</span></div><p>Не игнорируйте остальных участников. Флуд создан для общего общения, а не только для закрытых компаний.</p></article> <article class="rule"><div class="rule-head"><span class="num">11</span><span class="rule-kicker">Речь</span></div><p>Мат разрешён в разумных пределах. Не используйте его для оскорбления других.</p></article> <article class="rule"><div class="rule-head"><span class="num">12</span><span class="rule-kicker">Наказания</span></div><p>Запрещён обход наказаний, использование твинков для обхода мутов и другие попытки нарушить правила.</p></article> </section> <div class="empty" id="empty">Ничего не найдено. Попробуй другое слово или формулировку.</div> <section class="footer-note"> <strong>ВАЖНО ПОМНИТЬ</strong><br> Незнание правил не освобождает от ответственности.<br> Администрация оставляет за собой право выдавать предупреждения и применять наказания в зависимости от ситуации.<br> При выходе из флуда обязательно сообщайте свою роль. </section> <div class="footer-brand">✧ ПРАВИЛА ФЛУДА · KEEP THE SPACE KIND ✧</div>
+</main>
+<script>
+const body=document.body, toggle=document.getElementById('themeToggle'), themeName=document.getElementById('themeName');
+let light=false;
+toggle.addEventListener('click',()=>{light=!light;body.classList.toggle('light',light);themeName.textContent=light?'АГЛАЯ · DAY':'ЦИФЕР · NIGHT';document.querySelector('meta[name="theme-color"]').content=light?'#f8f2e9':'#171326';});
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.rule')], count=document.getElementById('count'), empty=document.getElementById('empty');
+const normalize=s=>s.toLocaleLowerCase('ru').replaceAll('ё','е').replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
+search.addEventListener('input',()=>{ const query=normalize(search.value), terms=query.split(' ').filter(Boolean);let visible=0; cards.forEach(card=>{const text=normalize(card.innerText);const match=!terms.length||terms.every(term=>text.includes(term));card.style.display=match?'':'none';if(match)visible++;}); count.textContent=`${visible} / 12`;empty.style.display=visible?'none':'block';
+});
+</script>
+</body>
+</html>
